@@ -1,0 +1,15 @@
+{
+  "name": "@vihangayt_npm/google-lyrics",
+  "version": "1.0.0",
+  "description": "Google lyrics search scraper: reads the lyrics panel from Google (any language) with your own headless Chrome, with a lrclib fallback. No dependencies.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "bin": { "google-lyrics": "bin/cli.js" },
+  "files": ["index.js", "index.d.ts", "bin", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "keywords": ["lyrics", "google-lyrics", "lyrics-scraper", "song-lyrics", "musixmatch", "lrclib", "scraper", "sinhala", "vihangayt"],
+  "author": "VihangaYT <https://vihangayt.com>",
+  "license": "MIT",
+  "homepage": "https://vihangayt.com",
+  "bugs": { "url": "https://vihangayt.com" }
+}
