@@ -16,7 +16,7 @@ npm i @vihangayt_npm/google-lyrics
 const { lyrics } = require('@vihangayt_npm/google-lyrics')
 
 async function main() {
-  const res = await lyrics('lelena lyrics')
+  const res = await lyrics('alone alan walker lyrics')
   console.log(res)
 }
 
@@ -27,23 +27,25 @@ Output:
 
 ```js
 {
-  query: 'lelena lyrics',
-  url: 'https://www.google.com/search?q=lelena%20lyrics&hl=en',
+  query: 'alone alan walker lyrics',
+  url: 'https://www.google.com/search?q=alone%20alan%20walker%20lyrics&hl=en',
   source: 'google',
-  provider: 'Musixmatch',
-  id: '129918168',
-  title: 'Lelena',
-  subtitle: 'Song ‧ 2021',
-  artists: ['Nilan Hettiarachchi', 'Dulan ARX', 'Naveen Perera', 'Chamath Sangeeth'],
-  album: 'Lelena',
-  released: '2021',
+  provider: 'Lyricfind',
+  id: '002-1147925',
+  title: 'Alone',
+  subtitle: 'Song by Alan Walker ‧ 2016',
+  artists: ['Alan Walker'],
+  album: 'Alone',
+  released: '2016',
   songwriters: [],
-  language: 'si',
-  lyrics: 'ඔය නෙතඟින් පෑ නුරා\nගත හිරි වැටී ගියා\n...',   // stanzas separated by a blank line
-  stanzas: [['ඔය නෙතඟින් පෑ නුරා', 'ගත හිරි වැටී ගියා', '...'], ...],
-  lineCount: 47
+  language: null,
+  lyrics: 'Lost in your mind\nI wanna know\n...',   // stanzas separated by a blank line
+  stanzas: [['Lost in your mind', 'I wanna know', '...'], ...],
+  lineCount: 32
 }
 ```
+
+Use the song name plus the artist ('alone alan walker'). A bare title such as 'alone' is too ambiguous, Google shows no lyrics panel for it, and `lyrics()` then falls back to lrclib, which may pick a different song with the same title.
 
 ES modules: `import { lyrics } from '@vihangayt_npm/google-lyrics'`.
 
@@ -59,16 +61,16 @@ ES modules: `import { lyrics } from '@vihangayt_npm/google-lyrics'`.
 
 Options: `source` (`'auto'`, `'google'`, `'lrclib'`), `browserPath`, `lang` (Google language, default `'en'`), `timeout` (ms), `virtualTimeBudget` (ms the page may run scripts, default 15000), `noSandbox`.
 
-The word "lyrics" is added to the search when missing, so `lyrics('shape of you ed sheeran')` works. Adding the artist avoids picking the wrong song.
+The word "lyrics" is added to the search when missing, so `lyrics('alone alan walker')` works. Always add the artist.
 
 Errors are `LyricsError` with a `code`: `NOT_FOUND` (no lyrics shown), `BLOCKED` (Google captcha), `CONSENT` (Google cookie page, common in the EU), `NO_BROWSER`, `INVALID` (empty query) and `FAILED` (network or browser problem).
 
 ## Command line
 
 ```sh
-npx @vihangayt_npm/google-lyrics "lelena" 
-npx @vihangayt_npm/google-lyrics "levitating dua lipa" --json
-npx @vihangayt_npm/google-lyrics "levitating dua lipa" --source lrclib
+npx @vihangayt_npm/google-lyrics "alone alan walker"
+npx @vihangayt_npm/google-lyrics "alone alan walker" --json
+npx @vihangayt_npm/google-lyrics "alone alan walker" --source lrclib
 ```
 
 ## Notes
@@ -80,6 +82,7 @@ npx @vihangayt_npm/google-lyrics "levitating dua lipa" --source lrclib
 
 ## Links
 
+- GitHub: [vihangafr/google-lyrics](https://github.com/vihangafr/google-lyrics)
 - Website: [vihangayt.com](https://vihangayt.com)
 - Deploy a WhatsApp bot: [deploy.vihangayt.com](https://deploy.vihangayt.com)
 - API: [api.vihangayt.com](https://api.vihangayt.com)
